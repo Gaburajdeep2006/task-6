@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simple Calculator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="badge">STUDENT PROJECT</div>
+      <h1>Simple Calculator</h1>
+      <p>Calculate interest, circle area, and percentages in seconds.</p>
+    </header>
+
+    <div class="tabs">
+      <button type="button" class="tab active" data-target="interest">Simple Interest</button>
+      <button type="button" class="tab" data-target="circle">Circle Area</button>
+      <button type="button" class="tab" data-target="percentage">Percentage</button>
+    </div>
+
+    <form method="POST" id="interest" class="calc-form">
+      <input type="hidden" name="calculation" value="interest">
+      <h2>Simple Interest</h2>
+      <label>Principal amount (₹)<input type="number" name="principal" min="0" step="any" placeholder="e.g. 10000" required></label>
+      <label>Rate of interest (%)<input type="number" name="rate" min="0" step="any" placeholder="e.g. 5" required></label>
+      <label>Time (years)<input type="number" name="time" min="0" step="any" placeholder="e.g. 2" required></label>
+      <button class="calculate" type="submit">Calculate Interest</button>
+    </form>
+
+    <form method="POST" id="circle" class="calc-form hidden">
+      <input type="hidden" name="calculation" value="circle">
+      <h2>Area of a Circle</h2>
+      <label>Radius<input type="number" name="radius" min="0" step="any" placeholder="Enter radius" required></label>
+      <button class="calculate" type="submit">Calculate Area</button>
+    </form>
+
+    <form method="POST" id="percentage" class="calc-form hidden">
+      <input type="hidden" name="calculation" value="percentage">
+      <h2>Percentage</h2>
+      <label>Obtained value / marks<input type="number" name="obtained" min="0" step="any" placeholder="e.g. 425" required></label>
+      <label>Total value / marks<input type="number" name="total" min="0" step="any" placeholder="e.g. 500" required></label>
+      <button class="calculate" type="submit">Calculate Percentage</button>
+    </form>
+
+    {% if result %}
+    <section class="result">
+      <span>YOUR RESULT</span>
+      <strong>{{ result }}</strong>
+      <p>{{ explanation }}</p>
+    </section>
+    {% endif %}
+    {% if error %}
+    <section class="error">{{ error }}</section>
+    {% endif %}
+    <footer>Made with Python & Flask</footer>
+  </main>
+  <script>
+    const tabs = document.querySelectorAll(".tab");
+    const forms = document.querySelectorAll(".calc-form");
+    tabs.forEach(tab => tab.addEventListener("click", () => {
+      tabs.forEach(t => t.classList.remove("active"));
+      forms.forEach(f => f.classList.add("hidden"));
+      tab.classList.add("active");
+      document.getElementById(tab.dataset.target).classList.remove("hidden");
+    }));
+    const chosen = "{{ calculation }}";
+    if (chosen) {
+      tabs.forEach(t => t.classList.toggle("active", t.dataset.target === chosen));
+      forms.forEach(f => f.classList.toggle("hidden", f.id !== chosen));
+    }
+  </script>
+</body>
+</html>

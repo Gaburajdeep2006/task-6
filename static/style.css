@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; font-family: system-ui, Arial, sans-serif; color: #172033; background: linear-gradient(135deg, #eaf2ff, #f8faff); padding: 32px 16px; }
+.container { max-width: 650px; margin: 0 auto; background: white; border-radius: 22px; padding: 30px; box-shadow: 0 18px 55px rgba(37, 70, 130, .12); }
+header { text-align: center; margin-bottom: 24px; }
+.badge { display: inline-block; background: #e8efff; color: #315bd5; border-radius: 30px; padding: 6px 12px; font-size: 11px; font-weight: 800; letter-spacing: 1px; }
+h1 { font-size: 32px; margin: 12px 0 8px; }
+header p { color: #68748b; margin: 0; }
+.tabs { display: flex; gap: 8px; margin-bottom: 22px; }
+.tab { flex: 1; border: 1px solid #dce3ef; border-radius: 10px; background: #f7f9fc; padding: 11px 8px; font-weight: 700; color: #516078; cursor: pointer; }
+.tab.active { background: #315bd5; color: white; border-color: #315bd5; }
+.calc-form { border: 1px solid #e7ebf3; border-radius: 15px; padding: 22px; }
+.hidden { display: none; }
+h2 { font-size: 20px; margin: 0 0 18px; }
+label { display: block; font-size: 14px; font-weight: 650; margin: 14px 0; }
+input { width: 100%; display: block; margin-top: 7px; padding: 12px; border: 1px solid #d8dfeb; border-radius: 9px; font: inherit; outline: none; }
+input:focus { border-color: #315bd5; box-shadow: 0 0 0 3px #315bd51c; }
+.calculate { width: 100%; border: 0; border-radius: 10px; background: #315bd5; color: white; font-weight: 750; padding: 14px; margin-top: 12px; cursor: pointer; }
+.calculate:hover { background: #2449b6; }
+.result { margin-top: 18px; padding: 20px; border-radius: 14px; background: #edfff5; border: 1px solid #c7f1d7; text-align: center; }
+.result span { display: block; font-size: 11px; color: #168348; font-weight: 800; letter-spacing: 1px; }
+.result strong { display: block; color: #116c3b; font-size: 30px; margin: 8px 0; overflow-wrap: anywhere; }
+.result p { color: #4d6b5a; margin: 0; font-size: 13px; }
+.error { margin-top: 15px; padding: 13px; background: #fff1f1; border: 1px solid #ffd1d1; color: #a12828; border-radius: 10px; }
+footer { text-align: center; color: #9aa4b5; font-size: 12px; margin-top: 22px; }
+@media (max-width: 520px) { .container { padding: 20px; } h1 { font-size: 26px; } .tabs { flex-direction: column; } }
